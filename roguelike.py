@@ -256,7 +256,9 @@ class Expedition:
         if self.moves_left is not None:
             self.moves_left -= 1
         if "terremoto" in self.curses and self.floor_moves % QUAKE_EVERY == 0:
-            self._play(self._rng.choice(DIRECTIONS))
+            # BUG-24: la sacudida es parte del mismo turno; deshacer revierte ambos.
+            if self._play(self._rng.choice(DIRECTIONS)):
+                self.game.forget_last_move()
             self.event = "terremoto"
         self._check_floor()
         return result
@@ -487,6 +489,7 @@ class Expedition:
             return False
         self.undo_charges -= 1
         self.streak = 0
+        self.floor_moves -= 1  # BUG-24: el Terremoto vuelve a contar desde ahí.
         if self.moves_left is not None:
             self.moves_left += 1
         return True
