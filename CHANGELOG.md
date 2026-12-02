@@ -4,6 +4,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 proyecto usa [versionado semántico](https://semver.org/lang/es/). Los
 identificadores `BUG-xx` remiten a [docs/REGISTRO_FALLOS.md](docs/REGISTRO_FALLOS.md).
 
+## [2.4.1] - 2026-12-02
+
+### Corregido
+- BUG-24: con la maldición Terremoto, deshacer revierte la jugada y la sacudida
+  juntas, y el conteo de jugadas del piso retrocede.
+
 ## [2.4.0] - 2026-11-25
 
 ### Agregado (mantenimiento perfectivo)

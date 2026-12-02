@@ -217,3 +217,40 @@ def test_bug21_static_files_are_served_with_correct_mime_type(
     status, headers, _ = send_request(api_server, "GET", path)
     assert status == 200
     assert headers["Content-Type"].startswith(expected_type)
+
+
+def test_bug24_undo_after_a_quake_restores_the_players_move():
+    from doubles import FakeHighscoreStorage, FakeProgressStorage
+    from roguelike import QUAKE_EVERY, Expedition
+
+    expedition = Expedition(storage=FakeHighscoreStorage(), seed=7,
+                            progress=FakeProgressStorage())
+    expedition.set_curses(["terremoto"])
+    expedition.floor_moves = QUAKE_EVERY - 1
+    before = [[2, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+    expedition.game.grid = [row[:] for row in before]
+    expedition.move("right")
+    assert expedition.event == "terremoto"
+
+    assert expedition.undo() is True
+    assert expedition.game.grid == before
+    assert expedition.floor_moves == QUAKE_EVERY - 1
+
+
+def test_bug24_a_quake_that_moves_nothing_keeps_the_players_undo(monkeypatch):
+    import roguelike
+    from doubles import FakeHighscoreStorage, FakeProgressStorage
+    from roguelike import QUAKE_EVERY, Expedition
+
+    monkeypatch.setattr(roguelike, "DIRECTIONS", ("up",))  # Sacude hacia arriba.
+    expedition = Expedition(storage=FakeHighscoreStorage(), seed=7,
+                            progress=FakeProgressStorage())
+    expedition.set_curses(["terremoto"])
+    expedition.floor_moves = QUAKE_EVERY - 1
+    stone_row = [roguelike.STONE] * 4
+    before = [[2, 0, 0, 0], stone_row, stone_row[:], stone_row[:]]
+    expedition.game.grid = [row[:] for row in before]
+    expedition.move("right")  # Las piedras impiden que la fila 0 se mueva en vertical.
+
+    assert expedition.undo() is True
+    assert expedition.game.grid == before

@@ -431,6 +431,13 @@ class Game2048:
         """Vacía el historial: lo anterior a este punto ya no se puede deshacer."""
         self._history.clear()
 
+    def forget_last_move(self) -> None:
+        """
+        Descarta la instantánea de la última jugada, para que un solo deshacer la
+        revierta junto con la anterior. Solo se llama tras una jugada que movió.
+        """
+        self._history.pop()
+
     def undo(self) -> bool:
         """
         Restaura el tablero y la puntuación previos a la última jugada.

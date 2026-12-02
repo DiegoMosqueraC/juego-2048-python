@@ -5,9 +5,9 @@ característica de calidad afectada según ISO/IEC 25010:2023, el tipo de
 mantenimiento según ISO/IEC/IEEE 14764:2022, la prueba que lo detecta o lo
 protege contra regresiones y el commit que lo corrige.
 
-**Resumen:** 23 fallos registrados y corregidos.
-Por tipo de mantenimiento: adaptativo 2, correctivo 14, perfectivo 3, preventivo 4.
-Por severidad: alta 5, media 11, baja 7.
+**Resumen:** 24 fallos registrados y corregidos.
+Por tipo de mantenimiento: adaptativo 2, correctivo 15, perfectivo 3, preventivo 4.
+Por severidad: alta 5, media 12, baja 7.
 
 Criterios de severidad: **alta**, impide jugar o compromete la seguridad;
 **media**, comportamiento incorrecto con alternativa para el usuario; **baja**,
@@ -40,6 +40,7 @@ defecto menor o de presentación.
 | BUG-21 | web_ui.py | Introducido al agregar la cabecera nosniff: en Windows, mimetypes leía del registro text/plain para los .js y el navegador no ejecutaba los scripts (tablero vacío). | Ejecución (entorno) | Alta |
 | BUG-22 | web_ui.py | La respuesta 403 a una petición HEAD incluía cuerpo, contrario a HTTP (RFC 9110). | Lógico (protocolo) | Baja |
 | BUG-23 | static/app.js | «Deshacer última jugada» seguía activo en el diálogo final aunque no hubiera historial (por ejemplo, tras recargar la página). | Lógico (usabilidad) | Baja |
+| BUG-24 | roguelike.py | Con la maldición Terremoto, la sacudida guardaba su propia entrada en el historial: un deshacer revertía solo la sacudida y no la jugada, pero igual gastaba un uso y devolvía una jugada de «Prisa»; además el contador de jugadas del piso no retrocedía. | Lógico | Media |
 
 ## Matriz de trazabilidad
 
@@ -68,6 +69,7 @@ defecto menor o de presentación.
 | BUG-21 | Flexibilidad: adaptabilidad | Correctivo | Prueba de sistema ST-01 | test_bug21 (4 casos) | `45c9ea6` |
 | BUG-22 | Compatibilidad: interoperabilidad | Correctivo | Prueba de integración | test_head_request_respects_host_validation | `6bb72f9` |
 | BUG-23 | Capacidad de interacción: operabilidad | Correctivo | Revisión de las capturas | ST-12 (manual) | `47e5e10` |
+| BUG-24 | Adecuación funcional: corrección | Correctivo | Revisión de código | test_bug24 (2 casos) | `890debe` |
 
 Las pruebas `test_bugXX` están en `tests/test_regresion.py`; las de JavaScript en
 `tests/js/game-utils.test.js`; las pruebas de sistema manuales (ST-xx) se
